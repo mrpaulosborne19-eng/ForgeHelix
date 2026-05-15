@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f8f6f1;
+  --color-fg: #171614;
+  --color-fg-muted: #5f5a52;
+  --color-accent: #1c2e4a;
+  --color-border: #e6e2d9;
+  --color-surface: #efebe2;
+
+  /* Used by the dark "spotlight" sections (FinalCTA). Stays contrasty in
+     both themes — does not invert with the rest of the palette. */
+  --color-cta-bg: #171614;
+  --color-cta-fg: #f8f6f1;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  --color-bg: #1a1816;
+  --color-fg: #f0ece4;
+  --color-fg-muted: #a39d92;
+  --color-accent: #8aa6cc;
+  --color-border: #2e2a25;
+  --color-surface: #221f1c;
+  --color-cta-bg: #0a0907;
+  --color-cta-fg: #f0ece4;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-body);
+    color: var(--color-fg);
+    background: var(--color-bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-size: 17px;
+    padding-bottom: 84px;
+  }
+  @media (min-width: 768px) {
+    body {
+      padding-bottom: 0;
+    }
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--color-fg);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  p {
+    color: var(--color-fg);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border-radius: 2px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border: 0;
+    cursor: pointer;
+    transition: opacity 400ms var(--ease-soft);
+    position: relative;
+  }
+  .btn-primary:hover {
+    opacity: 0.92;
+  }
+  .btn-primary .arrow {
+    transition: transform 400ms var(--ease-soft);
+    display: inline-block;
+  }
+  .btn-primary:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 21px;
+    background: transparent;
+    color: var(--color-fg);
+    border: 1px solid var(--color-fg);
+    border-radius: 2px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition:
+      background 400ms var(--ease-soft),
+      color 400ms var(--ease-soft);
+  }
+  .btn-secondary:hover {
+    background: var(--color-fg);
+    color: var(--color-bg);
+  }
+
+  .btn-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-fg);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 400ms var(--ease-soft);
+  }
+  .btn-text:hover {
+    border-bottom-color: var(--color-accent);
+  }
+
+  .display-h1 {
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+  .h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+  .h2 {
+    font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+    line-height: 1.1;
+  }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--color-fg);
+  cursor: pointer;
+  border-radius: 2px;
+  transition:
+    color 400ms var(--ease-soft),
+    background 400ms var(--ease-soft);
+}
+.theme-toggle:hover {
+  color: var(--color-accent);
+}
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.theme-toggle__sun {
+  display: none;
+}
+[data-theme="dark"] .theme-toggle__sun {
+  display: block;
+}
+[data-theme="dark"] .theme-toggle__moon {
+  display: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-icon {
+  width: 14px;
+  height: 14px;
+  background-image:
+    linear-gradient(var(--color-fg), var(--color-fg)),
+    linear-gradient(var(--color-fg), var(--color-fg));
+  background-size:
+    14px 1px,
+    1px 14px;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  transition: transform 400ms var(--ease-soft);
+  display: inline-block;
+}
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 800ms var(--ease-soft),
+    transform 800ms var(--ease-soft);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
