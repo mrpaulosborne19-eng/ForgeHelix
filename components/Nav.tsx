@@ -6,11 +6,11 @@ import { brand, navLinks } from "@/content/site";
 export function Nav() {
   return (
     <nav className="sticky top-0 z-50 bg-bg/92 backdrop-blur-md border-b border-border">
-      <div className="max-w-[1280px] mx-auto px-8 py-[18px] flex items-center justify-between">
+      <div className="max-w-[1280px] mx-auto px-5 py-[14px] md:px-8 md:py-[18px] flex items-center justify-between gap-3 md:gap-6">
         <Link
           href="#"
           aria-label={`${brand.name} home`}
-          className="flex items-center gap-[10px] font-display font-medium text-[1.25rem] tracking-[-0.02em]"
+          className="flex items-center gap-[10px] font-display text-[1.125rem] md:text-[1.25rem] tracking-[-0.02em]"
         >
           <HelixMark className="w-[22px] h-[22px]" />
           {brand.name}
@@ -28,11 +28,11 @@ export function Nav() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 md:gap-2">
           <ThemeToggle />
           <Link
-            href="#contact"
-            className="btn-primary"
+            href="#book"
+            className="btn-primary hidden md:inline-flex"
             style={{ padding: "10px 18px" }}
           >
             Book a call <span className="arrow">→</span>

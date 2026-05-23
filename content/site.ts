@@ -6,13 +6,14 @@ export const brand = {
 };
 
 export const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#about", label: "About" },
+  { href: "/#services", label: "Services" },
+  { href: "/#work", label: "Work" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#about", label: "About" },
 ];
 
 export const heroMeta = [
-  { label: "Typical launch", value: "2–3 weeks" },
+  { label: "Typical launch", value: "1–3 weeks" },
   { label: "Starting at", value: "$1,500" },
   { label: "You own", value: "Everything" },
 ];
@@ -142,4 +143,10 @@ export const faqs = [
   },
 ];
 
-export const industries = ["Plumbing", "HVAC", "Tree services", "Yoga & wellness"];
+export const industries = [
+  "Plumbing",
+  "HVAC",
+  "Tree services",
+  "Yoga & wellness",
+  "Roof repair",
+];

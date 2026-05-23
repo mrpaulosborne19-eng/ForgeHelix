@@ -9,7 +9,7 @@ export function MobileCTA() {
       }}
     >
       <Link
-        href="#contact"
+        href="#book"
         className="btn-primary w-full justify-center"
         style={{ padding: "16px" }}
       >

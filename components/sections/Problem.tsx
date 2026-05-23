@@ -1,12 +1,12 @@
 export function Problem() {
   return (
-    <section className="border-t border-b border-border py-20 px-8">
+    <section className="border-t border-b border-border py-14 px-5 md:py-20 md:px-8">
       <div className="max-w-[980px] mx-auto">
         <h2
           className="reveal"
           style={{
-            fontSize: "clamp(1.5rem, 2.8vw, 2.25rem)",
-            lineHeight: 1.2,
+            fontSize: "clamp(1.375rem, 2.8vw, 2.25rem)",
+            lineHeight: 1.25,
             letterSpacing: "-0.02em",
           }}
         >

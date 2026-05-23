@@ -32,7 +32,7 @@ export function Footer() {
 
         <FooterColumn title="Get in touch">
           <FooterLink href={`mailto:${brand.email}`}>{brand.email}</FooterLink>
-          <FooterLink href="#contact">Book a call</FooterLink>
+          <FooterLink href="#book">Book a call</FooterLink>
         </FooterColumn>
       </div>
 
