@@ -18,7 +18,7 @@ export function Services() {
         {services.map((service, i) => (
           <article
             key={service.number}
-            className={`reveal grid grid-cols-[44px_1fr] md:grid-cols-[80px_1fr_1fr] gap-5 md:gap-16 py-8 md:py-12 border-b border-border ${i === 0 ? "border-t" : ""} group`}
+            className={`reveal svc-row grid grid-cols-[44px_1fr] md:grid-cols-[80px_1fr_1fr] gap-5 md:gap-16 py-8 md:py-12 border-b border-border ${i === 0 ? "border-t" : ""} group`}
           >
             <div className="font-mono text-[0.8125rem] tracking-[0.12em] text-accent pt-2">
               {service.number}

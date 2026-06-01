@@ -1,9 +1,21 @@
 export const brand = {
-  name: "ForgeHelix",
-  email: "hello@forgehelix.com",
+  name: "ForgedHelix",
+  email: "hello@forgedhelix.com",
   tagline:
     "Premium websites for the businesses that actually keep things running.",
+  location: "Silverthorne, CO",
 };
+
+export const locations = [
+  "Silverthorne",
+  "Dillon",
+  "Frisco",
+  "Breckenridge",
+  "Summit County",
+  "Vail",
+  "Eagle",
+  "Steamboat",
+];
 
 export const navLinks = [
   { href: "/#services", label: "Services" },
@@ -16,6 +28,7 @@ export const heroMeta = [
   { label: "Typical launch", value: "1–3 weeks" },
   { label: "Starting at", value: "$1,500" },
   { label: "You own", value: "Everything" },
+  { label: "Based in", value: "Silverthorne, CO" },
 ];
 
 export const services = [

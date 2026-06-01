@@ -3,32 +3,46 @@ import { heroMeta } from "@/content/site";
 
 // Foreground colors locked for legibility against the fixed photo background.
 const HERO_FG = "#FFFFFF";
-const HERO_FG_MUTED = "rgba(255,255,255,0.78)";
+const HERO_FG_MUTED = "rgba(255,255,255,0.82)";
 const HERO_RULE = "rgba(255,255,255,0.22)";
 const HERO_ITALIC = "#D6E0F0"; // slightly cooler off-white for the italic punchline
 
 export function Hero() {
   return (
     <section
-      className="relative overflow-hidden pt-14 px-5 pb-24 md:pt-24 md:px-8 md:pb-40"
+      className="hero-section relative overflow-hidden pt-14 px-5 pb-24 md:pt-24 md:px-8 md:pb-40"
       style={{
-        backgroundImage: "url('/marketing/hero-bg.jpg')",
-        backgroundAttachment: "fixed",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        minHeight: "85vh",
+        minHeight: "92vh",
+        isolation: "isolate",
       }}
     >
-      {/* Scrim — keeps text legible across the photo */}
+      {/* Photo layer — separate element so it can slow-zoom on load */}
+      <div
+        className="hero-bg"
+        aria-hidden
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: "url('/marketing/hero-bg.jpg')",
+          backgroundAttachment: "fixed",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          transform: "scale(1.08)",
+          zIndex: -2,
+        }}
+      />
+
+      {/* Directional overlay — heavy on left (text side), lighter on right (photo side) */}
       <div
         aria-hidden
         style={{
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(180deg, rgba(8,10,14,0.62) 0%, rgba(8,10,14,0.48) 50%, rgba(8,10,14,0.72) 100%)",
+            "linear-gradient(95deg, rgba(8,10,14,0.78) 0%, rgba(8,10,14,0.55) 45%, rgba(8,10,14,0.20) 100%), linear-gradient(180deg, rgba(8,10,14,0.10) 0%, rgba(8,10,14,0.00) 30%, rgba(8,10,14,0.55) 100%)",
           pointerEvents: "none",
+          zIndex: -1,
         }}
       />
 
@@ -37,7 +51,10 @@ export function Hero() {
         style={{ zIndex: 1 }}
       >
         <div>
-          <div className="reveal flex items-center gap-[14px] mb-6 md:mb-8">
+          <div
+            className="reveal flex items-center gap-[14px] mb-6 md:mb-8"
+            style={{ ["--reveal-delay" as string]: "40ms" }}
+          >
             <span
               style={{
                 display: "block",
@@ -47,39 +64,49 @@ export function Hero() {
                 flex: "none",
               }}
             />
-            <span
-              className="eyebrow"
-              style={{ color: HERO_FG_MUTED }}
-            >
-              Websites for small business
+            <span className="eyebrow" style={{ color: HERO_FG_MUTED }}>
+              Websites for small business · Silverthorne, CO
             </span>
           </div>
 
+          {/* H1 with word-by-word cinematic reveal */}
           <h1
-            className="reveal display-h1 mb-6 md:mb-10"
+            className="hero-h1 display-h1 mb-6 md:mb-10"
             style={{ color: HERO_FG }}
           >
-            Look the way
-            <br />
-            your work{" "}
-            <em
-              className="italic font-normal"
-              style={{ color: HERO_ITALIC }}
-            >
-              actually&nbsp;is.
-            </em>
+            <span className="hero-h1-line">
+              <span className="hero-h1-word">Look&nbsp;the&nbsp;way</span>
+            </span>
+            <span className="hero-h1-line">
+              <span className="hero-h1-word">your&nbsp;</span>
+              <span className="hero-h1-word">work</span>
+            </span>
+            <span className="hero-h1-line">
+              <span
+                className="hero-h1-word italic font-normal"
+                style={{ color: HERO_ITALIC, fontStyle: "italic" }}
+              >
+                actually&nbsp;is.
+              </span>
+            </span>
           </h1>
 
           <p
             className="reveal text-[1.0625rem] md:text-[1.25rem] leading-[1.55] mb-8 md:mb-12 max-w-[540px]"
-            style={{ color: HERO_FG_MUTED }}
+            style={{
+              color: HERO_FG_MUTED,
+              ["--reveal-delay" as string]: "380ms",
+            }}
           >
-            Premium websites for trades, studios, and the people who run
-            them — built in one to three weeks, priced like a small business
-            can actually afford.
+            Custom websites for trades, studios, and the local businesses that
+            run on phone calls. Built in one to three weeks, priced honestly,
+            and shipped from Silverthorne, Colorado.
           </p>
 
-          <div className="reveal flex gap-[10px] flex-wrap">
+          <div
+            className="reveal flex gap-[10px] flex-wrap"
+            style={{ ["--reveal-delay" as string]: "480ms" }}
+          >
             <Link href="#book" className="btn-primary">
               Book a discovery call <span className="arrow">→</span>
             </Link>
@@ -92,7 +119,7 @@ export function Hero() {
                 background: "rgba(255,255,255,0.06)",
               }}
             >
-              See pricing
+              See pricing ↓
             </Link>
           </div>
         </div>
@@ -102,6 +129,7 @@ export function Hero() {
           style={{
             borderTop: `1px solid ${HERO_RULE}`,
             borderLeft: "none",
+            ["--reveal-delay" as string]: "560ms",
           }}
         >
           <style>{`

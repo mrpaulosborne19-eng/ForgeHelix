@@ -71,7 +71,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "ForgeHelix — Premium websites for small business",
+  title: "ForgedHelix — Premium websites for small business",
   description:
     "Premium websites for trades, studios, and the people who run them — built in two to three weeks, priced like a small business can actually afford.",
 };

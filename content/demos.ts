@@ -15,7 +15,7 @@ export type DemoFonts = {
   body: string;
 };
 
-/** Metadata for the splash preview tile shown on the ForgeHelix homepage's
+/** Metadata for the splash preview tile shown on the ForgedHelix homepage's
  *  Concept Work cards — a typographic peek in the demo's own brand. */
 export type DemoPreview = {
   mark: string;

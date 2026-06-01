@@ -21,7 +21,7 @@ export default function DemosLayout({
           className="flex items-center gap-2 hover:opacity-70 transition-opacity"
         >
           <span aria-hidden>←</span>
-          <span>ForgeHelix</span>
+          <span>ForgedHelix</span>
         </Link>
         <span style={{ color: "rgba(240,236,228,0.55)" }}>
           Concept · not a live site

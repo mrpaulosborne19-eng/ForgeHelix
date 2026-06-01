@@ -970,7 +970,7 @@ export default function PeakRidgeRoofingDemo() {
               color: p.accent,
             }}
           >
-            Concept by ForgeHelix →
+            Concept by ForgedHelix →
           </Link>
         </div>
       </footer>
