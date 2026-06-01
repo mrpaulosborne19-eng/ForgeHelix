@@ -22,7 +22,7 @@ export function Pricing() {
           <div
             key={tier.name}
             className={[
-              "reveal py-8 border-b border-border md:border-b-0",
+              "reveal tier-card py-8 border-b border-border md:border-b-0",
               "md:px-10 md:py-12 md:border-r md:border-border",
               i === 0 ? "md:pl-0" : "",
               i === tiers.length - 1 ? "md:pr-0 md:border-r-0" : "",

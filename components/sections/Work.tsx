@@ -9,6 +9,7 @@ function ConceptCard({ demo, i }: { demo: Demo; i: number }) {
       className="reveal concept-card"
     >
       <div
+        className="concept-preview-frame"
         style={{
           position: "relative",
           aspectRatio: "5 / 6",
@@ -20,6 +21,7 @@ function ConceptCard({ demo, i }: { demo: Demo; i: number }) {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          className="concept-preview-img"
           src={demo.thumbnail}
           alt={`${demo.business} — first photo from the concept site`}
           style={{
@@ -30,6 +32,7 @@ function ConceptCard({ demo, i }: { demo: Demo; i: number }) {
             filter: "saturate(0.92) contrast(1.04)",
           }}
         />
+        <span className="concept-preview-img-overlay" aria-hidden />
         <span
           aria-hidden
           style={{

@@ -47,7 +47,7 @@ export function BookingDialog() {
     // Concept site — log to console for now. Wire to an endpoint
     // (email, CRM, Formspree, etc.) when ready to ship.
     // eslint-disable-next-line no-console
-    console.log("[ForgeHelix booking request]", payload);
+    console.log("[ForgedHelix booking request]", payload);
     setSent(true);
   };
 
@@ -85,7 +85,7 @@ export function BookingDialog() {
           </h2>
           <p>
             If anything urgent comes up before then, email{" "}
-            <a href="mailto:hello@forgehelix.com">hello@forgehelix.com</a>{" "}
+            <a href="mailto:hello@forgedhelix.com">hello@forgedhelix.com</a>{" "}
             or just call.
           </p>
           <button

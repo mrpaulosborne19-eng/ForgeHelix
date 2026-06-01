@@ -6,7 +6,7 @@ export function FinalCTA() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-22 px-5 md:py-40 md:px-8 text-left bg-cta-bg text-cta-fg"
+      className="final-cta relative overflow-hidden py-22 px-5 md:py-40 md:px-8 text-left bg-cta-bg text-cta-fg"
     >
       <div
         className="absolute pointer-events-none -right-40 -bottom-40 md:-right-[100px] md:-bottom-[100px]"

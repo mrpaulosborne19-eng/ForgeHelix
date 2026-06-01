@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { Marquee } from "@/components/sections/Marquee";
 import { Problem } from "@/components/sections/Problem";
 import { Services } from "@/components/sections/Services";
 import { Pricing } from "@/components/sections/Pricing";
@@ -14,6 +15,7 @@ export default function Home() {
     <>
       <Hero />
       <Problem />
+      <Marquee />
       <Services />
       <PhotoBand
         src="/marketing/work-desk.jpg"

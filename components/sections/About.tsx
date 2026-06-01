@@ -10,7 +10,7 @@ export function About() {
             className="font-display tracking-[-0.02em] leading-[1.3]"
             style={{ fontSize: "clamp(1.375rem, 3vw, 2.25rem)" }}
           >
-            We started ForgeHelix because the agencies that make websites look
+            We started ForgedHelix because the agencies that make websites look
             great won&apos;t quote less than $15,000 — and the people who quote
             less than $15,000 can&apos;t make websites look great.{" "}
             <em className="italic text-accent">
@@ -18,7 +18,7 @@ export function About() {
             </em>
           </p>
           <p className="font-mono text-[0.75rem] md:text-[0.8125rem] tracking-[0.1em] uppercase text-fg-muted mt-6 md:mt-8">
-            — The team at ForgeHelix
+            — The team at ForgedHelix
           </p>
         </div>
       </div>

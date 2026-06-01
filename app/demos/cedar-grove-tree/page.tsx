@@ -743,7 +743,7 @@ export default function CedarGroveTreeDemo() {
               color: p.accent,
             }}
           >
-            Concept by ForgeHelix →
+            Concept by ForgedHelix →
           </Link>
         </div>
       </footer>

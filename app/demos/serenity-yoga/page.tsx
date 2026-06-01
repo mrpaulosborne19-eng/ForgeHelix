@@ -891,7 +891,7 @@ export default function SerenityYogaDemo() {
               textTransform: "uppercase",
             }}
           >
-            Concept by ForgeHelix →
+            Concept by ForgedHelix →
           </Link>
         </div>
       </footer>
